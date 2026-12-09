@@ -2,13 +2,13 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 sha256sum --check <<'CHECKSUMS'
-1b679444d38206a5e4ef6d5698132bbd75e9f23ac1d1c01f0606ec5b2b421cc1  site-20261126-publicatie24-part-00
-d8804e7f3682e0103771613d8aed366738ee96005b5d9426920693070684b479  site-20261126-publicatie24-part-01
-284f8aceec4a22fece31d4a3c810e34f7ecfd253d17d96646e78130514382767  site-20261126-publicatie24-part-02
+66a3b4d5b1aeaaaf6f55cc031153a0ca93372c57e9a0eb6e30567d536f934121  site-v27-part-aa
+8f732034fccd95936999b0c2d0d4292aa1312e85e690501e6d97a178b685d6d0  site-v27-part-ab
+70d85bee26e6d2d725f070b1b8810b5ed534491c2e790651eb37f7b8327142da  site-v27-part-ac
 CHECKSUMS
 stage_dir="$(mktemp -d .leerhelden-build.XXXXXX)"
 trap 'rm -rf "$stage_dir"' EXIT
-cat site-20261126-publicatie24-part-00 site-20261126-publicatie24-part-01 site-20261126-publicatie24-part-02 | tar -xzf - -C "$stage_dir"
+cat site-v27-part-aa site-v27-part-ab site-v27-part-ac | tar -xzf - -C "$stage_dir"
 test -f "$stage_dir/dist/index.html"
 test -f "$stage_dir/dist/ouders/index.html"
 test -f "$stage_dir/dist/wereld/data/wereld-bank.json"
